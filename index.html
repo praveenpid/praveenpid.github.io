@@ -10,7 +10,7 @@
 :root{--bg:#0b1020;--panel:#111a2e;--panel2:#0e1729;--text:#eef3ff;--muted:#a9b5ca;--line:#25324a;--accent:#80e0c0;--accent2:#9ab7ff;--max:1080px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 80% 0%,#172641 0,transparent 32rem),var(--bg);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#172641 0,transparent 32rem),var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--accent)}
 .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
@@ -20,7 +20,7 @@ header{height:76px;display:flex;align-items:center;justify-content:space-between
 nav{display:flex;gap:25px;font-size:14px;color:var(--muted)}
 .hero{padding:100px 0 78px;display:grid;grid-template-columns:minmax(0,1fr) 270px;align-items:center;gap:48px}
 .hero-copy{max-width:850px}
-.profile-photo{display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:var(--accent);background:linear-gradient(135deg,#1d3451,#0e1729);width:250px;height:290px;border-radius:20px;border:1px solid #34445f;box-shadow:0 22px 65px #0007}
+.profile-photo{width:250px;height:290px;object-fit:cover;object-position:center 22%;border-radius:20px;border:1px solid #34445f;box-shadow:0 22px 65px #0007}
 .eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .availability{display:inline-flex;align-items:center;gap:9px;border:1px solid #315044;background:#10251f;color:#b8f3dc;padding:6px 12px;border-radius:99px;font-size:12px;margin-bottom:25px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
@@ -66,7 +66,6 @@ nav{gap:12px;font-size:12px}
 .profile-photo{width:190px;height:220px;grid-row:1}
 .grid,.about{grid-template-columns:1fr}
 .timeline{grid-template-columns:1fr;gap:5px}
-.metrics{grid-template-columns:1fr}
 .section-head{display:block}
 .section-head .sub{margin-top:5px}
 }
@@ -103,9 +102,8 @@ header{height:65px}
 <a class="btn" href="mailto:Pragavi.2008@gmail.com">Email me</a>
 </div>
 </div>
-<div class="profile-photo" aria-label="Praveen Rajkumar profile">PR</div>
+<img class="profile-photo" src="assets/Praveen-profile.png" alt="Praveen Rajkumar">
 </section>
-
 <section id="projects">
 <div class="section-head"><h2>Selected projects.</h2><div class="sub">Enterprise AI implementations and hands-on POCs</div></div>
 <div class="eyebrow" style="margin:0 0 14px">Agentic AI & quality engineering POCs</div>
@@ -132,7 +130,6 @@ header{height:65px}
 <div class="tags"><span class="tag">OpenRouter</span><span class="tag">Ollama</span><span class="tag">GPT</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Llama</span><span class="tag">DeepSeek</span><span class="tag">Microsoft 365 Copilot</span><span class="tag">Streamlit</span></div>
 </article>
 </div>
-
 <div class="eyebrow" style="margin:34px 0 14px">Selected enterprise AI implementations</div>
 <div class="grid">
 <article class="card">
@@ -158,7 +155,6 @@ header{height:65px}
 </article>
 </div>
 </section>
-
 <section id="about">
 <div class="section-head"><h2>About me.</h2><div class="sub">Architecture · Engineering · Quality · Delivery</div></div>
 <div class="about">
@@ -175,7 +171,6 @@ header{height:65px}
 </div>
 </div>
 </section>
-
 <section id="experience">
 <div class="section-head"><h2>Experience & credentials.</h2><div class="sub">Selected professional background</div></div>
 <div class="timeline">
@@ -190,7 +185,6 @@ header{height:65px}
 <div class="cert"><strong>GH-600 — GitHub Certified: Agentic AI Developer</strong><span>December 2026</span></div>
 </div>
 </section>
-
 <section id="connect">
 <div class="contact">
 <div class="eyebrow">Let’s connect</div>
