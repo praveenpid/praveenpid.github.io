@@ -1,0 +1,26 @@
+<!doctype html><head><title>Haptik XDK</title><link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"/><link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.1.3/materia/bootstrap.min.css"/><link rel="stylesheet" href="https://unpkg.com/formiojs@latest/dist/formio.full.min.css"/><link rel="stylesheet" href="./index.css"/><meta charset="UTF-8"/><script src="https://unpkg.com/formiojs@latest/dist/formio.full.min.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/></head><body><div class="app-settings"><div class="app-settings-header"><span>XDK APP SETTINGS</span><div class="app-settings-cross" onclick="toggleDrawer()">⨯</div><div id="app-settings-client-select"></div></div><div class="app-settings-body"><div id="app-settings-main"></div></div></div><div class="confidential-note"><div class="header">Haptik Javascript XDK Demo</div><br/><div style="width: 100%;"><div style="margin: 0 auto;text-align: center;">CONFIDENTIALITY NOTE: This website including the data, is intended only for the person(s) or entity to which it is addressed and may contain confidential and/or privileged material. If you received this in error, please contact the sender and destroy any reference to this URL and any of related information.</div></div><div class="drawer-buttons"><button onclick="toggleDrawer()" class="drawer-button">⚡︎Modify App Settings</button> <button onclick="logout()" class="drawer-button">🗑 Logout</button></div><div id="speed-stats"></div></div><script type="module">import Stats from './modules/stats.js';
+    window.XDKStats = new Stats('speed-stats');
+    window.XDKStats.timeStart('load');</script><script src="./commons.js?init=false&callback=initialize"></script><script src="./app.js?init=false&callback=initialize"></script><script src="./styles.js?init=false&callback=initialize"></script><script type="module">import Sidebar from './modules/sidebar.js';
+    const XDKSidebar = new Sidebar({
+      publicPath: './',
+      onInit: HaptikSDK.init,
+      onSubmit: (appSettings, search) => {
+        HaptikSDK.logout();
+        setTimeout(() => {
+          window.location.search = search;
+        }, 500);
+      },
+      signup: HaptikSDK.signup
+    });
+
+    window.toggleDrawer = function() {
+      const drawer = document.getElementsByClassName('app-settings')[0];
+      drawer.classList.toggle('active');
+    };
+
+    window.logout = function() {
+      HaptikSDK.logout();
+      setTimeout(() => {
+        window.location.reload();
+      }, 500);
+    };</script></body>
